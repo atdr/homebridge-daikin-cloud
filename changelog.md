@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
   - If it happened at startup, services were built without whatever was missing. A hot water tank that was absent from that one response never appeared in HomeKit again, however many complete responses followed, and the tile stayed on screen showing values that never changed. Startup now asks again for a complete response before giving up, and if a later sync reports something that was missing, the services for it are added then
 - A hot water tank whose management point arrives without its datapoints no longer leaves the accessory half set up
 - A device that reports it is not connected to the Daikin Cloud is now said to be offline, rather than being reported as an incomplete response
+- Turning the hot water tank on or off now refreshes the device data after the force update delay, like other changes do. Before, HomeKit could show the old state until the next sync, up to 15 minutes later by default
+- Setting the temperature of a hot water tank that does not allow it now stops after the warning, instead of also logging an error
 
 ## [2.9.0] - 2025-01-30
 
