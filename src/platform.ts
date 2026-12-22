@@ -13,6 +13,7 @@ import {OnectaClientConfig} from 'daikin-controller-cloud/dist/onecta/oidc-utils
 
 import fs from 'node:fs';
 import {DaikinCloudRepo} from './repository/daikinCloudRepo';
+import {acceptedWriteCount} from './deviceWrites';
 import {
     assessCompleteness,
     CompletenessMark,
@@ -376,7 +377,15 @@ export class DaikinCloudPlatform implements DynamicPlatformPlugin {
      */
     private async updateDevices() {
         try {
+            const writesBefore = acceptedWriteCount();
             const details = await this.controller.getCloudDeviceDetails();
+
+            if (acceptedWriteCount() !== writesBefore) {
+                // This response may predate the change and would bring the old value back.
+                this.log.debug('[API Syncing] Ignoring a sync that overlapped with a change, syncing again after the force update delay');
+                this.forceUpdateDevices();
+                return;
+            }
 
             if (!Array.isArray(details)) {
                 throw new Error('the Daikin Cloud returned something that is not a list of devices');

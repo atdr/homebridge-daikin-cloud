@@ -1,5 +1,15 @@
 import {DaikinCloudDevice} from 'daikin-controller-cloud/dist/device';
 
+let acceptedWrites = 0;
+
+/**
+ * How many writes the Daikin Cloud has accepted so far. If this changes while a sync is being
+ * fetched, the response may have been put together before the write and cannot be trusted.
+ */
+export function acceptedWriteCount(): number {
+    return acceptedWrites;
+}
+
 /**
  * Send a value to the Daikin Cloud and, once it has been accepted, keep it in the local copy of
  * the device too. The library leaves that copy alone, and every HomeKit read is answered from it,
@@ -20,6 +30,8 @@ export async function writeDatapoint(
     } else {
         await device.setData(managementPointId, dataPoint, dataPointPath, value);
     }
+
+    acceptedWrites++;
 
     // Looked up after the request, since a sync may have replaced the objects while it was out.
     const written = device.getData(managementPointId, dataPoint, dataPointPath);
