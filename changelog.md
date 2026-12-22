@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - A device that reports it is not connected to the Daikin Cloud is now said to be offline, rather than being reported as an incomplete response
 - Turning the hot water tank on or off now refreshes the device data after the force update delay, like other changes do. Before, HomeKit could show the old state until the next sync, up to 15 minutes later by default
 - Setting the temperature of a hot water tank that does not allow it now stops after the warning, instead of also logging an error
+- A change made in HomeKit now shows as soon as the Daikin Cloud accepts it. Before, reopening the Home app within the force update delay (60 seconds by default) showed the old state again. This applies to air conditioning, space heating and the hot water tank
 
 ## [2.9.0] - 2025-01-30
 
